@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "author": "Group 1 - Security and Surveillance",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -110, "left": 130, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "door1", "top": 130, "left": -150, "attrs": { "value": "0" } },
+    { "type": "wokwi-led", "id": "led1", "top": 200, "left": 150, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 260, "left": 150, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 130, "left": 230, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pir1:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "pir1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "pir1:OUT", "esp:27", "green", [ "v0" ] ],
+    [ "door1:2", "esp:26", "orange", [ "v0" ] ],
+    [ "door1:3", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:25", "led1:A", "red", [ "h0" ] ],
+    [ "led1:C", "r1:1", "black", [ "v0" ] ],
+    [ "r1:2", "esp:GND.2", "black", [ "h0" ] ],
+    [ "esp:33", "bz1:2", "purple", [ "h0" ] ],
+    [ "bz2:1", "esp:GND.2", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
